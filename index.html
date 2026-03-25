@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pixel Gacha + Uptie Lore Starter</title>
+    <style>
+      :root { --bg: #0f1020; --panel: #171a33; --text: #f5f5f5; --accent: #7ef5c9; --danger: #ff5f7a; }
+      body { margin: 0; font-family: system-ui, sans-serif; background: radial-gradient(circle at top, #1f2654, #0b0d1a 60%); color: var(--text); }
+      .menu {
+        min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+      }
+      .menu-card {
+        width: min(920px, 96vw); background: rgba(23, 26, 51, 0.95); border: 2px solid #384080;
+        border-radius: 18px; padding: 1.5rem;
+      }
+      .hero-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1rem 0; }
+      .hero-box { height: 88px; border-radius: 10px; background: linear-gradient(135deg, #39438f, #18203d); display: grid; place-items: center; font-weight: 700; }
+      .menu button { width: 100%; margin-bottom: 0.6rem; border: 0; border-radius: 8px; padding: 0.8rem; background: #2d315a; color: var(--text); cursor: pointer; }
+      .menu button:hover { background: #3b4177; }
+
+      .layout { display: grid; grid-template-columns: 1fr 420px; min-height: 100vh; }
+      #game { display: grid; place-items: center; padding: 1rem; }
+      canvas { image-rendering: pixelated; image-rendering: crisp-edges; border: 3px solid var(--accent); background: #000; }
+      .panel { background: var(--panel); border-left: 1px solid #2d315a; padding: 1rem; }
+      button { width: 100%; margin-bottom: 0.4rem; border: 0; border-radius: 8px; padding: 0.6rem; background: #2d315a; color: var(--text); cursor: pointer; }
+      button:hover { background: #3b4177; }
+      .danger { background: var(--danger); }
+      #log { margin-top: 0.8rem; min-height: 120px; background: #0d0f1d; padding: 0.8rem; border-radius: 8px; font-size: 0.84rem; }
+      .hint { opacity: 0.8; font-size: 0.8rem; }
+
+      .story-overlay {
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; place-items: center; z-index: 100;
+      }
+      .story-card {
+        width: min(900px, 95vw); background: #121830; border: 2px solid #4c58a4; border-radius: 14px; padding: 1rem;
+      }
+      .story-row { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; }
+      .portrait {
+        height: 220px; border-radius: 12px; background: linear-gradient(140deg, #485ec8, #202a59); display: grid; place-items: center;
+        font-size: 56px; font-weight: 800;
+      }
+      .bubble { background: #0b1024; border-radius: 12px; padding: 0.9rem; min-height: 160px; }
+      .speaker { color: #7ef5c9; font-weight: 700; margin-bottom: 0.3rem; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <section id="mainMenu" class="menu">
+      <div class="menu-card">
+        <h1>Pixel Gacha: Identity Threads</h1>
+        <p>Main menu prototype (no custom assets required). You can replace everything later with your art.</p>
+        <div class="hero-strip">
+          <div class="hero-box">ID-01</div>
+          <div class="hero-box">ID-02</div>
+          <div class="hero-box">ID-03</div>
+          <div class="hero-box">ID-04</div>
+        </div>
+        <button id="btnStartGame">Start Game</button>
+        <button id="btnOpenStoryTheater">Story Theater</button>
+        <button id="btnMenuSettings">Settings (Placeholder)</button>
+      </div>
+    </section>
+
+    <main id="gameApp" class="layout hidden">
+      <section id="game"><canvas id="viewport" width="640" height="360"></canvas></section>
+      <aside class="panel">
+        <h1>Prototype + Status Engine</h1>
+        <p>Includes Burn, Bleed, Rupture, Sinking, Tremor, Poise, and stagger threshold (3-turn disable).</p>
+
+        <button id="btnPull">Pull 1 (Lunacy)</button>
+        <button id="btnPull10">Pull 10 (Lunacy)</button>
+        <button id="btnBattle">Simulate Battle Reward (+Lunacy)</button>
+        <button id="btnClaimLunacy">Claim Reward (+Lunacy)</button>
+        <button id="btnNextIdentity">Next Identity</button>
+        <button id="btnUptie">Uptie +1 (Thread)</button>
+        <button id="btnPlayStory">Play Uptie Story</button>
+        <button id="btnNextCantoNode">Play Next Canto Node</button>
+
+        <button id="btnStartCombat">Start Combat Test</button>
+        <button id="btnAttack">Attack (3 coins)</button>
+        <button id="btnEndTurn">End Turn</button>
+        <button id="btnBurstTremor">Burst Tremor</button>
+        <button id="btnAddBurn">Apply Burn</button>
+        <button id="btnAddBleed">Apply Bleed</button>
+        <button id="btnAddRupture">Apply Rupture</button>
+        <button id="btnAddSinking">Apply Sinking</button>
+        <button id="btnAddTremor">Apply Tremor</button>
+        <button id="btnAddPoise">Gain Poise</button>
+        <button id="btnBackToMenu">Back to Main Menu</button>
+
+        <button id="btnReset" class="danger">Reset Save</button>
+
+        <div id="log"></div>
+        <p class="hint">Stagger triggers when HP drops below threshold; target cannot act for 3 turns.</p>
+      </aside>
+    </main>
+
+    <section id="storyOverlay" class="story-overlay">
+      <div class="story-card">
+        <h2 id="storyTitle">Story Node</h2>
+        <div class="story-row">
+          <div id="storyPortrait" class="portrait">A</div>
+          <div class="bubble">
+            <div id="storySpeaker" class="speaker">Speaker</div>
+            <p id="storyText">Line goes here.</p>
+            <button id="btnCloseStory">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>

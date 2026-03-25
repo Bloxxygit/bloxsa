@@ -1,0 +1,69 @@
+{
+  "mainCharacters": [
+    { "id": "char_01", "name": "Ari" },
+    { "id": "char_02", "name": "Beck" },
+    { "id": "char_03", "name": "Cleo" },
+    { "id": "char_04", "name": "Dante" },
+    { "id": "char_05", "name": "Ena" },
+    { "id": "char_06", "name": "Fenn" },
+    { "id": "char_07", "name": "Gail" },
+    { "id": "char_08", "name": "Hale" },
+    { "id": "char_09", "name": "Iris" },
+    { "id": "char_10", "name": "Juno" }
+  ],
+  "identities": [
+    {
+      "id": "ari_street_fixer",
+      "name": "Ari: Street Fixer",
+      "mainCharacterId": "char_01",
+      "universe": "Street Office",
+      "tier": "0",
+      "weight": 50,
+      "sprite": "assets/characters/ari_street_fixer.png",
+      "uptieStory": "A short memory of Ari's first contract in the backstreets."
+    },
+    {
+      "id": "ari_library_mage",
+      "name": "Ari: Library Mage",
+      "mainCharacterId": "char_01",
+      "universe": "Library Branch",
+      "tier": "00",
+      "weight": 20,
+      "sprite": "assets/characters/ari_library_mage.png",
+      "uptieStory": "A deeper story about Ari's forbidden spellbook and broken oath."
+    },
+    {
+      "id": "beck_crimson_arbiter",
+      "name": "Beck: Crimson Arbiter",
+      "mainCharacterId": "char_02",
+      "universe": "Crimson Tribunal",
+      "tier": "000",
+      "weight": 6,
+      "sprite": "assets/characters/beck_crimson_arbiter.png",
+      "uptieStory": "Beck remembers the tribunal that erased an entire district from records.",
+      "combatEncounter": "Boss: Tribunal Remnant"
+    }
+  ],
+  "cantos": {
+    "char_01": {
+      "title": "Canto I - Ari",
+      "nodes": [
+        { "id": "ari_n1", "type": "story", "text": "Ari receives a sealed contract from an unknown office." },
+        { "id": "ari_n2", "type": "combat", "text": "Ambush at the train yard.", "lunacyReward": 80, "threadReward": 20 },
+        { "id": "ari_n3", "type": "story", "text": "The contract links to another world's Ari." }
+      ]
+    },
+    "char_02": {
+      "title": "Canto II - Beck",
+      "nodes": [
+        { "id": "beck_n1", "type": "story", "text": "Beck uncovers a redacted tribunal archive." },
+        { "id": "beck_n2", "type": "combat", "text": "Fight: Record-Keeper Execution Unit.", "lunacyReward": 100, "threadReward": 25 },
+        { "id": "beck_n3", "type": "story", "text": "Beck confirms a missing identity branch." }
+      ]
+    }
+  },
+  "pullCosts": {
+    "single": 130,
+    "ten": 1300
+  }
+}
