@@ -28,3 +28,4 @@ Open `http://localhost:4173`.
 
 - You can later replace menu backgrounds, character portraits, and dialogue UI skins.
 - Current story portraits are generated placeholders so no assets are needed yet.
+
